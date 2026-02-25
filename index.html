@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Polina Kislova — Brand Architect</title>
+  <meta name="description" content="POLINA KISLOVA — Brand Architect. Psychology of Influence. AI Aesthetics." />
+
+  <!-- Tailwind config (CDN) -->
+  <script>
+    tailwind = {
+      config: {
+        theme: {
+          extend: {
+            colors: {
+              obsidian: "#050505",
+              silver: "#BFC3C8",
+              silver2: "#8C9299",
+              glass: "rgba(255,255,255,0.06)",
+              glassBorder: "rgba(255,255,255,0.12)"
+            },
+            boxShadow: {
+              glow: "0 0 0 1px rgba(255,255,255,0.25), 0 0 40px rgba(255,255,255,0.12)",
+              glowStrong: "0 0 0 1px rgba(255,255,255,0.5), 0 0 60px rgba(255,255,255,0.22)"
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fonts (premium typography) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@600;700;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================
+       GLOBAL / BASE
+    ========================= */
+    :root{
+      --bg:#050505;
+      --text:#ffffff;
+      --muted:#BFC3C8;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      cursor: none; /* custom cursor */
+    }
+
+    /* Subtle premium light gradient grain */
+    .grain::before{
+      content:"";
+      position: fixed;
+      inset: 0;
+      pointer-events:none;
+      background-image:
+        radial-gradient(circle at 20% 10%, rgba(255,255,255,0.06), transparent 40%),
+        radial-gradient(circle at 80% 0%, rgba(255,255,255,0.04), transparent 45%),
+        radial-gradient(circle at 60% 90%, rgba(255,255,255,0.04), transparent 45%);
+      opacity: 0.45;
+      mix-blend-mode: screen;
+      z-index: 0;
+    }
+
+    /* =========================
+       CUSTOM CURSOR
+       - white circle
+       - inverts via mix-blend-mode:difference
+    ========================= */
+    #cursor {
+      position: fixed;
+      top: 0; left: 0;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #fff;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      mix-blend-mode: difference; /* "invert" effect over any color */
+      opacity: 0.9;
+      will-change: transform, width, height, opacity;
+      transition: width .18s ease, height .18s ease, opacity .18s ease;
+    }
+    #cursor.is-hover {
+      width: 42px;
+      height: 42px;
+      opacity: 0.75;
+    }
+
+    /* Disable custom cursor on touch devices */
+    @media (pointer: coarse) {
+      body { cursor: auto; }
+      #cursor { display: none; }
+    }
+
+    /* =========================
+       PREMIUM DETAILS
+    ========================= */
+    .display-font { font-family: "Playfair Display", serif; letter-spacing: 0.02em; }
+    .quote-font { font-family: "Cormorant Garamond", serif; }
+
+    /* Glass card */
+    .glass {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    /* Mastermind gradient frame */
+    .gradient-frame {
+      position: relative;
+      isolation: isolate;
+    }
+    .gradient-frame::before{
+      content:"";
+      position:absolute;
+      inset:-1px;
+      border-radius: 1.25rem; /* 2xl-ish */
+      background: linear-gradient(135deg, rgba(255,255,255,0.85), rgba(191,195,200,0.20), rgba(255,255,255,0.75));
+      z-index:-1;
+      opacity: 0.85;
+    }
+
+    /* Neon glow hover */
+    .neon-hover:hover{
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.35), 0 0 60px rgba(255,255,255,0.18);
+      border-color: rgba(255,255,255,0.30);
+      transform: translateY(-2px);
+    }
+
+    /* Photo frame */
+    .photo-frame{
+      border: 1px solid rgba(255,255,255,0.14);
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      * { scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+
+<body class="grain relative">
+  <!-- =========================
+       CUSTOM CURSOR (DOM)
+  ========================== -->
+  <div id="cursor" aria-hidden="true"></div>
+
+  <!-- =========================
+       NAV
+  ========================== -->
+  <header class="fixed top-0 left-0 right-0 z-50">
+    <nav class="mx-auto max-w-7xl px-5 md:px-8 py-4">
+      <div class="flex items-center justify-between rounded-2xl border border-white/10 bg-white/5 backdrop-blur-xl px-4 md:px-6 py-3">
+        <a href="#top" class="cursor-hover group flex items-baseline gap-2">
+          <span class="display-font text-[14px] md:text-[16px] tracking-[0.18em] uppercase text-white">
+            PK
+          </span>
+          <span class="hidden sm:inline text-xs text-silver/80 group-hover:text-white transition">
+            Manifested in systems
+          </span>
+        </a>
+
+        <!-- Desktop links -->
+        <div class="hidden md:flex items-center gap-8 text-[12px] tracking-[0.22em] uppercase text-silver/80">
+          <a class="cursor-hover hover:text-white transition" href="#manifesto">Manifesto</a>
+          <a class="cursor-hover hover:text-white transition" href="#services">Services</a>
+          <a class="cursor-hover hover:text-white transition" href="#portfolio">Portfolio</a>
+          <a class="cursor-hover hover:text-white transition" href="#contact">Contact</a>
+        </div>
+
+        <!-- Mobile menu button -->
+        <button id="menuBtn" class="cursor-hover md:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 transition" aria-label="Open menu">
+          <span class="block w-5 h-[1px] bg-white/80"></span>
+          <span class="block w-5 h-[1px] bg-white/80 mt-1.5"></span>
+        </button>
+      </div>
+
+      <!-- Mobile menu -->
+      <div id="mobileMenu" class="hidden md:hidden mt-3 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-xl p-4">
+        <div class="flex flex-col gap-4 text-[12px] tracking-[0.22em] uppercase text-silver/80">
+          <a class="cursor-hover hover:text-white transition" href="#manifesto">Manifesto</a>
+          <a class="cursor-hover hover:text-white transition" href="#services">Services</a>
+          <a class="cursor-hover hover:text-white transition" href="#portfolio">Portfolio</a>
+          <a class="cursor-hover hover:text-white transition" href="#contact">Contact</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top" class="relative z-10">
+    <!-- =========================
+         HERO
+         (GSAP: text flies from bottom, photo fades in)
+    ========================== -->
+    <section class="pt-28 md:pt-36 pb-16 md:pb-24">
+      <div class="mx-auto max-w-7xl px-5 md:px-8">
+        <div class="grid md:grid-cols-2 gap-10 md:gap-14 items-center">
+          <!-- Left: text -->
+          <div>
+            <div class="overflow-hidden">
+              <h1 id="heroTitle" class="display-font text-[44px] leading-[0.95] md:text-[72px] md:leading-[0.92] font-extrabold">
+                POLINA<br class="hidden sm:block"> KISLOVA
+              </h1>
+            </div>
+
+            <div class="overflow-hidden mt-6">
+              <p id="heroSub" class="text-silver/85 text-[14px] md:text-[16px] leading-relaxed tracking-wide max-w-xl">
+                Brand Architect. Psychology of Influence. AI Aesthetics.
+              </p>
+            </div>
+
+            <div class="overflow-hidden mt-10">
+              <div id="heroMeta" class="flex flex-wrap items-center gap-3 text-[11px] uppercase tracking-[0.26em] text-silver/70">
+                <span class="px-3 py-2 rounded-full border border-white/10 bg-white/5">Strategy</span>
+                <span class="px-3 py-2 rounded-full border border-white/10 bg-white/5">Design Systems</span>
+                <span class="px-3 py-2 rounded-full border border-white/10 bg-white/5">Behavioral Psychology</span>
+                <span class="px-3 py-2 rounded-full border border-white/10 bg-white/5">AI Direction</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: main photo -->
+          <div class="relative">
+            <div class="photo-frame rounded-3xl p-3 md:p-4">
+              <img
+                class="main-photo w-full h-[420px] md:h-[560px] object-cover rounded-2xl opacity-0"
+                src="assets/hero.jpg"
+                alt="Main portrait"
+                loading="lazy"
+              />
+            </div>
+            <div class="mt-4 text-[11px] tracking-[0.18em] uppercase text-silver/70">
+              minimal / silver / black
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         MANIFESTO
+         (ScrollTrigger: text becomes white while scrolling)
+    ========================== -->
+    <section id="manifesto" class="py-20 md:py-28 border-t border-white/10">
+      <div class="mx-auto max-w-7xl px-5 md:px-8">
+        <div class="rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl p-8 md:p-14">
+          <p
+            id="manifestoText"
+            class="text-center display-font text-[26px] md:text-[40px] leading-snug md:leading-snug text-silver2"
+          >
+            Я строю системы там, где другие рисуют картинки.
+            Соединяю математику, психологию и дизайн в одну стратегию роста.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         SERVICES (THE SYSTEM)
+         (Glass cards + neon white glow on hover)
+    ========================== -->
+    <section id="services" class="py-20 md:py-28">
+      <div class="mx-auto max-w-7xl px-5 md:px-8">
+        <div class="flex items-end justify-between gap-6">
+          <div>
+            <div class="text-[11px] tracking-[0.28em] uppercase text-silver/70">THE SYSTEM</div>
+            <h2 class="display-font text-[34px] md:text-[44px] font-bold mt-2">Services</h2>
+          </div>
+          <div class="hidden md:block text-silver/70 text-sm max-w-md">
+            Чёткая структура. Чистая эстетика. Результаты, которые можно измерить.
+          </div>
+        </div>
+
+        <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
+          <div class="service-card glass neon-hover transition rounded-3xl p-6 md:p-7">
+            <div class="text-[11px] tracking-[0.26em] uppercase text-silver/70">01</div>
+            <div class="mt-3 display-font text-xl font-semibold">Strategic Shot</div>
+            <div class="mt-2 text-silver/80 text-sm leading-relaxed">
+              Быстрый диагностический выстрел: позиционирование, смыслы, воронка.
+            </div>
+            <div class="mt-6 text-white text-[14px] tracking-wide">15k</div>
+          </div>
+
+          <div class="service-card glass neon-hover transition rounded-3xl p-6 md:p-7">
+            <div class="text-[11px] tracking-[0.26em] uppercase text-silver/70">02</div>
+            <div class="mt-3 display-font text-xl font-semibold">AI Visual Future</div>
+            <div class="mt-2 text-silver/80 text-sm leading-relaxed">
+              AI-визуальная система: стиль, ключевые сцены, генеративный пайплайн.
+            </div>
+            <div class="mt-6 text-white text-[14px] tracking-wide">from 40k</div>
+          </div>
+
+          <div class="service-card glass neon-hover transition rounded-3xl p-6 md:p-7">
+            <div class="text-[11px] tracking-[0.26em] uppercase text-silver/70">03</div>
+            <div class="mt-3 display-font text-xl font-semibold">Identity System</div>
+            <div class="mt-2 text-silver/80 text-sm leading-relaxed">
+              Айдентика как система: правила, носители, визуальная дисциплина.
+            </div>
+            <div class="mt-6 text-white text-[14px] tracking-wide">from 80k</div>
+          </div>
+
+          <div class="service-card glass neon-hover transition rounded-3xl p-6 md:p-7">
+            <div class="text-[11px] tracking-[0.26em] uppercase text-silver/70">04</div>
+            <div class="mt-3 display-font text-xl font-semibold">Growth Logic</div>
+            <div class="mt-2 text-silver/80 text-sm leading-relaxed">
+              Стратегия роста: продуктовая логика, метрики, контент-архитектура.
+            </div>
+            <div class="mt-6 text-white text-[14px] tracking-wide">from 100k</div>
+          </div>
+
+          <!-- The Mastermind (highlight with gradient frame) -->
+          <div class="service-card gradient-frame rounded-3xl p-[1px]">
+            <div class="glass neon-hover transition rounded-3xl p-6 md:p-7">
+              <div class="flex items-center justify-between">
+                <div class="text-[11px] tracking-[0.26em] uppercase text-silver/70">05</div>
+                <div class="text-[10px] tracking-[0.28em] uppercase text-white/90 px-3 py-1 rounded-full border border-white/20 bg-white/10">
+                  signature
+                </div>
+              </div>
+              <div class="mt-3 display-font text-xl font-semibold">The Mastermind</div>
+              <div class="mt-2 text-silver/80 text-sm leading-relaxed">
+                Глубокая сборка бренда: смыслы → система → влияние. Плотная работа.
+              </div>
+              <div class="mt-6 text-white text-[14px] tracking-wide">from 180k</div>
+            </div>
+          </div>
+
+          <div class="service-card glass neon-hover transition rounded-3xl p-6 md:p-7">
+            <div class="text-[11px] tracking-[0.26em] uppercase text-silver/70">06</div>
+            <div class="mt-3 display-font text-xl font-semibold">Continuous Evolution</div>
+            <div class="mt-2 text-silver/80 text-sm leading-relaxed">
+              Поддержка и развитие: контент-система, визуал, стратегия, итерации.
+            </div>
+            <div class="mt-6 text-white text-[14px] tracking-wide">from 70k/mo</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         PORTFOLIO (THE PROOF)
+    ========================== -->
+    <section id="portfolio" class="py-20 md:py-28 border-t border-white/10">
+      <div class="mx-auto max-w-7xl px-5 md:px-8">
+        <div class="flex items-end justify-between gap-6">
+          <div>
+            <div class="text-[11px] tracking-[0.28em] uppercase text-silver/70">THE PROOF</div>
+            <h2 class="display-font text-[34px] md:text-[44px] font-bold mt-2">Portfolio</h2>
+          </div>
+          <div class="text-silver/70 text-sm">
+            Case: <span class="text-white/90 tracking-wide">SPECTR</span>
+          </div>
+        </div>
+
+        <div class="mt-10 grid lg:grid-cols-2 gap-6 md:gap-8 items-stretch">
+          <!-- Left: video -->
+          <div class="glass rounded-3xl p-3 md:p-4 border border-white/10">
+            <div class="rounded-2xl overflow-hidden">
+              <video
+                class="w-full h-[360px] md:h-[520px] object-cover"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+              >
+                <source src="assets/spectr.mp4" type="video/mp4" />
+                <source src="assets/spectr.mov" type="video/quicktime" />
+              </video>
+            </div>
+          </div>
+
+          <!-- Right: 4 images -->
+          <div class="glass rounded-3xl p-3 md:p-4 border border-white/10">
+            <div class="grid grid-cols-2 gap-3 md:gap-4">
+              <img class="w-full h-[170px] md:h-[245px] object-cover rounded-2xl border border-white/10" src="assets/spectr-1.png" alt="SPECTR work 1" loading="lazy">
+              <img class="w-full h-[170px] md:h-[245px] object-cover rounded-2xl border border-white/10" src="assets/spectr-2.png" alt="SPECTR work 2" loading="lazy">
+              <img class="w-full h-[170px] md:h-[245px] object-cover rounded-2xl border border-white/10" src="assets/spectr-3.png" alt="SPECTR work 3" loading="lazy">
+              <img class="w-full h-[170px] md:h-[245px] object-cover rounded-2xl border border-white/10" src="assets/spectr-4.png" alt="SPECTR work 4" loading="lazy">
+            </div>
+
+            <div class="mt-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 px-1">
+              <div class="text-[11px] tracking-[0.28em] uppercase text-silver/70">Outcome</div>
+              <div class="text-white/90 tracking-wide">
+                Результат: <span class="text-white font-semibold">0 to 120+ students</span> in 6 months
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         PHILOSOPHY
+    ========================== -->
+    <section class="py-20 md:py-28">
+      <div class="mx-auto max-w-7xl px-5 md:px-8">
+        <div class="rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl p-10 md:p-14">
+          <div class="text-[11px] tracking-[0.28em] uppercase text-silver/70">PHILOSOPHY</div>
+          <blockquote class="quote-font mt-5 text-[26px] md:text-[40px] leading-snug italic text-white/95">
+            «Единственная безвыходная ситуация — это смерть. Всё остальное — выбор.»
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         FOOTER / CONTACT
+         (CTA opens https://t.me/allokislova)
+    ========================== -->
+    <footer id="contact" class="pb-20 md:pb-28 border-t border-white/10">
+      <div class="mx-auto max-w-7xl px-5 md:px-8 pt-16 md:pt-20">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-10">
+          <div>
+            <div class="text-[11px] tracking-[0.28em] uppercase text-silver/70">CONTACT</div>
+            <div class="display-font text-[30px] md:text-[40px] font-bold mt-2">
+              If you’re ready — initiate.
+            </div>
+            <div class="text-silver/75 mt-3 max-w-xl">
+              Внутри — быстрый созвон, диагностика и выбор траектории. Без лишнего шума.
+            </div>
+          </div>
+
+          <button
+            id="ctaBtn"
+            class="cursor-hover w-full md:w-auto rounded-3xl px-8 md:px-10 py-5 md:py-6
+                   border border-white/15 bg-white text-obsidian
+                   tracking-[0.18em] uppercase text-[12px] md:text-[13px]
+                   hover:shadow-glowStrong transition"
+          >
+            ИНИЦИИРОВАТЬ КОНТАКТ
+          </button>
+        </div>
+
+        <div class="mt-10 text-silver/60 text-xs tracking-wide">
+          © <span id="year"></span> Polina Kislova. Black / White / Silver.
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- =========================
+       GSAP + ScrollTrigger
+  ========================== -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+  <script>
+    /* =========================
+       HELPERS
+    ========================== */
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    /* =========================
+       MOBILE MENU
+    ========================== */
+    const menuBtn = document.getElementById("menuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+      });
+
+      // close on click
+      mobileMenu.querySelectorAll("a").forEach(a => {
+        a.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+      });
+    }
+
+    /* =========================
+       CUSTOM CURSOR (smooth)
+    ========================== */
+    const cursor = document.getElementById("cursor");
+    let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
+    let currentX = mouseX, currentY = mouseY;
+
+    function lerp(a, b, n){ return (1 - n) * a + n * b; }
+
+    window.addEventListener("mousemove", (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    });
+
+    function animateCursor(){
+      currentX = lerp(currentX, mouseX, 0.14);
+      currentY = lerp(currentY, mouseY, 0.14);
+      if (cursor) cursor.style.transform = `translate(${currentX}px, ${currentY}px) translate(-50%, -50%)`;
+      requestAnimationFrame(animateCursor);
+    }
+    if (cursor) requestAnimationFrame(animateCursor);
+
+    // Cursor hover states (links, buttons, interactive)
+    const hoverTargets = ["a", "button", ".cursor-hover"];
+    function setCursorHover(on){
+      if (!cursor) return;
+      cursor.classList.toggle("is-hover", on);
+    }
+    function bindHover(){
+      document.querySelectorAll(hoverTargets.join(",")).forEach(el => {
+        el.addEventListener("mouseenter", () => setCursorHover(true));
+        el.addEventListener("mouseleave", () => setCursorHover(false));
+      });
+    }
+    bindHover();
+
+    /* =========================
+       CTA: https://t.me/allokislova
+    ========================== */
+    document.getElementById("ctaBtn")?.addEventListener("click", () => {
+      window.open("https://t.me/allokislova", "_blank");
+    });
+
+    /* =========================
+       YEAR
+    ========================== */
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    /* =========================
+       GSAP ANIMATIONS
+    ========================== */
+    gsap.registerPlugin(ScrollTrigger);
+
+    if (!prefersReducedMotion) {
+      // HERO intro
+      gsap.fromTo("#heroTitle",
+        { y: 50, opacity: 0 },
+        { y: 0, opacity: 1, duration: 1.1, ease: "power3.out", delay: 0.2 }
+      );
+      gsap.fromTo("#heroSub",
+        { y: 28, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.9, ease: "power3.out", delay: 0.35 }
+      );
+      gsap.fromTo("#heroMeta",
+        { y: 18, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.9, ease: "power3.out", delay: 0.5 }
+      );
+      gsap.to(".main-photo", { opacity: 1, duration: 1.2, ease: "power2.out", delay: 0.35 });
+
+      // MANIFESTO: text becomes white while scrolling
+      gsap.fromTo("#manifestoText",
+        { color: "rgba(140,146,153,1)" },
+        {
+          color: "rgba(255,255,255,1)",
+          scrollTrigger: {
+            trigger: "#manifesto",
+            start: "top 80%",
+            end: "bottom 45%",
+            scrub: true
+          }
+        }
+      );
+
+      // SERVICES: reveal cards on scroll
+      gsap.fromTo(".service-card",
+        { y: 18, opacity: 0 },
+        {
+          y: 0, opacity: 1, duration: 0.8, ease: "power3.out",
+          stagger: 0.08,
+          scrollTrigger: {
+            trigger: "#services",
+            start: "top 75%"
+          }
+        }
+      );
+    } else {
+      // If reduced motion: make sure main photo visible
+      document.querySelector(".main-photo")?.classList.remove("opacity-0");
+    }
+  </script>
+</body>
+</html>
