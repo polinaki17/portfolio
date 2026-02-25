@@ -31,7 +31,7 @@
   </script>
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Fonts (premium typography) -->
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@600;700;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
@@ -44,14 +44,16 @@
       --bg:#050505;
       --text:#ffffff;
       --muted:#BFC3C8;
+      --muted2:#8C9299;
+      --glass: rgba(255,255,255,0.06);
+      --glassBorder: rgba(255,255,255,0.12);
     }
 
-    html { scroll-behavior: smooth; }
     body {
       background: var(--bg);
       color: var(--text);
       font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-      cursor: none; /* custom cursor */
+      cursor: none; /* custom cursor on desktop */
     }
 
     /* Subtle premium light gradient grain */
@@ -70,9 +72,9 @@
     }
 
     /* =========================
-       CUSTOM CURSOR
+       CUSTOM CURSOR (desktop)
        - white circle
-       - inverts via mix-blend-mode:difference
+       - invert effect via mix-blend-mode:difference
     ========================= */
     #cursor {
       position: fixed;
@@ -84,16 +86,12 @@
       pointer-events: none;
       z-index: 9999;
       transform: translate(-50%, -50%);
-      mix-blend-mode: difference; /* "invert" effect over any color */
+      mix-blend-mode: difference;
       opacity: 0.9;
       will-change: transform, width, height, opacity;
       transition: width .18s ease, height .18s ease, opacity .18s ease;
     }
-    #cursor.is-hover {
-      width: 42px;
-      height: 42px;
-      opacity: 0.75;
-    }
+    #cursor.is-hover { width: 42px; height: 42px; opacity: 0.75; }
 
     /* Disable custom cursor on touch devices */
     @media (pointer: coarse) {
@@ -102,35 +100,46 @@
     }
 
     /* =========================
-       PREMIUM DETAILS
+       TYPO
     ========================= */
     .display-font { font-family: "Playfair Display", serif; letter-spacing: 0.02em; }
     .quote-font { font-family: "Cormorant Garamond", serif; }
 
-    /* Glass card */
+    /* =========================
+       GLASS / DEPTH
+       (more depth: blur(20px) + gentle highlights)
+    ========================= */
     .glass {
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.12);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: var(--glass);
+      border: 1px solid var(--glassBorder);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.06),
+        0 20px 60px rgba(0,0,0,0.45);
+    }
+
+    .glass-soft {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.10);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
     }
 
     /* Mastermind gradient frame */
-    .gradient-frame {
-      position: relative;
-      isolation: isolate;
-    }
+    .gradient-frame { position: relative; isolation: isolate; }
     .gradient-frame::before{
       content:"";
       position:absolute;
       inset:-1px;
-      border-radius: 1.25rem; /* 2xl-ish */
+      border-radius: 1.25rem;
       background: linear-gradient(135deg, rgba(255,255,255,0.85), rgba(191,195,200,0.20), rgba(255,255,255,0.75));
       z-index:-1;
       opacity: 0.85;
     }
 
     /* Neon glow hover */
+    .neon-hover { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
     .neon-hover:hover{
       box-shadow: 0 0 0 1px rgba(255,255,255,0.35), 0 0 60px rgba(255,255,255,0.18);
       border-color: rgba(255,255,255,0.30);
@@ -142,6 +151,31 @@
       border: 1px solid rgba(255,255,255,0.14);
       background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
     }
+
+    /* Tasks cards hover “подсветка текста” */
+    .task-card {
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+    .task-card:hover{
+      transform: translateY(-2px);
+      border-color: rgba(255,255,255,0.26);
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.16), 0 24px 70px rgba(0,0,0,0.55);
+    }
+    .task-card:hover .task-text{
+      color: rgba(255,255,255,0.96);
+      text-shadow: 0 0 22px rgba(255,255,255,0.10);
+    }
+
+    /* Magnetic button base (transform by JS) */
+    .magnetic {
+      will-change: transform;
+      transform: translate3d(0,0,0);
+    }
+
+    /* Smooth scroll helper (Lenis adds smoothing in JS) */
+    html.lenis, html.lenis body { height: auto; }
+    .lenis.lenis-smooth { scroll-behavior: auto !important; }
+    .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
 
     /* Reduced motion */
     @media (prefers-reduced-motion: reduce) {
@@ -167,16 +201,17 @@
             PK
           </span>
           <span class="hidden sm:inline text-xs text-silver/80 group-hover:text-white transition">
-            Manifested in systems
+            Системы. Смыслы. Эстетика.
           </span>
         </a>
 
         <!-- Desktop links -->
         <div class="hidden md:flex items-center gap-8 text-[12px] tracking-[0.22em] uppercase text-silver/80">
-          <a class="cursor-hover hover:text-white transition" href="#manifesto">Manifesto</a>
-          <a class="cursor-hover hover:text-white transition" href="#services">Services</a>
-          <a class="cursor-hover hover:text-white transition" href="#portfolio">Portfolio</a>
-          <a class="cursor-hover hover:text-white transition" href="#contact">Contact</a>
+          <a class="cursor-hover hover:text-white transition" href="#manifesto">Манифест</a>
+          <a class="cursor-hover hover:text-white transition" href="#scale">Масштаб</a>
+          <a class="cursor-hover hover:text-white transition" href="#services">Услуги</a>
+          <a class="cursor-hover hover:text-white transition" href="#portfolio">Архив</a>
+          <a class="cursor-hover hover:text-white transition" href="#contact">Контакт</a>
         </div>
 
         <!-- Mobile menu button -->
@@ -189,16 +224,18 @@
       <!-- Mobile menu -->
       <div id="mobileMenu" class="hidden md:hidden mt-3 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-xl p-4">
         <div class="flex flex-col gap-4 text-[12px] tracking-[0.22em] uppercase text-silver/80">
-          <a class="cursor-hover hover:text-white transition" href="#manifesto">Manifesto</a>
-          <a class="cursor-hover hover:text-white transition" href="#services">Services</a>
-          <a class="cursor-hover hover:text-white transition" href="#portfolio">Portfolio</a>
-          <a class="cursor-hover hover:text-white transition" href="#contact">Contact</a>
+          <a class="cursor-hover hover:text-white transition" href="#manifesto">Манифест</a>
+          <a class="cursor-hover hover:text-white transition" href="#scale">Масштаб</a>
+          <a class="cursor-hover hover:text-white transition" href="#services">Услуги</a>
+          <a class="cursor-hover hover:text-white transition" href="#portfolio">Архив</a>
+          <a class="cursor-hover hover:text-white transition" href="#contact">Контакт</a>
         </div>
       </div>
     </nav>
   </header>
 
   <main id="top" class="relative z-10">
+
     <!-- =========================
          HERO
          (GSAP: text flies from bottom, photo fades in)
@@ -222,10 +259,10 @@
 
             <div class="overflow-hidden mt-10">
               <div id="heroMeta" class="flex flex-wrap items-center gap-3 text-[11px] uppercase tracking-[0.26em] text-silver/70">
-                <span class="px-3 py-2 rounded-full border border-white/10 bg-white/5">Strategy</span>
-                <span class="px-3 py-2 rounded-full border border-white/10 bg-white/5">Design Systems</span>
-                <span class="px-3 py-2 rounded-full border border-white/10 bg-white/5">Behavioral Psychology</span>
-                <span class="px-3 py-2 rounded-full border border-white/10 bg-white/5">AI Direction</span>
+                <span class="px-3 py-2 rounded-full border border-white/10 bg-white/5">Стратегия</span>
+                <span class="px-3 py-2 rounded-full border border-white/10 bg-white/5">Дизайн-системы</span>
+                <span class="px-3 py-2 rounded-full border border-white/10 bg-white/5">Психология влияния</span>
+                <span class="px-3 py-2 rounded-full border border-white/10 bg-white/5">AI-дирекшн</span>
               </div>
             </div>
           </div>
@@ -233,6 +270,7 @@
           <!-- Right: main photo -->
           <div class="relative">
             <div class="photo-frame rounded-3xl p-3 md:p-4">
+              <!-- ОСТАВЛЕНО: текущая ссылка на ассет -->
               <img
                 class="main-photo w-full h-[420px] md:h-[560px] object-cover rounded-2xl opacity-0"
                 src="assets/hero.jpg"
@@ -267,15 +305,114 @@
     </section>
 
     <!-- =========================
-         SERVICES (THE SYSTEM)
-         (Glass cards + neon white glow on hover)
+         NEW: SCALE / EXPERTISE + TASKS
+         (GSAP ScrollTrigger reveal from bottom)
     ========================== -->
-    <section id="services" class="py-20 md:py-28">
+    <section id="scale" class="py-20 md:py-28">
       <div class="mx-auto max-w-7xl px-5 md:px-8">
         <div class="flex items-end justify-between gap-6">
           <div>
-            <div class="text-[11px] tracking-[0.28em] uppercase text-silver/70">THE SYSTEM</div>
-            <h2 class="display-font text-[34px] md:text-[44px] font-bold mt-2">Services</h2>
+            <div class="text-[11px] tracking-[0.28em] uppercase text-silver/70">МАСШТАБ МЫСЛИ</div>
+            <h2 class="display-font text-[34px] md:text-[44px] font-bold mt-2">Масштаб мысли</h2>
+          </div>
+          <div class="hidden md:block text-silver/70 text-sm max-w-md">
+            Там, где важны смыслы, логика и дисциплина эстетики.
+          </div>
+        </div>
+
+        <div class="mt-10 grid lg:grid-cols-2 gap-6 md:gap-8">
+          <!-- Achievements -->
+          <div class="glass rounded-3xl p-7 md:p-10 border border-white/10">
+            <div class="text-[11px] tracking-[0.28em] uppercase text-silver/70">ДОСТИЖЕНИЯ</div>
+            <div class="display-font text-[22px] md:text-[28px] font-semibold mt-3">
+              Опыт, запечатленный в проектах
+            </div>
+
+            <div class="mt-7 space-y-4">
+              <div class="achievement-item glass-soft rounded-2xl p-5 border border-white/10">
+                <div class="text-silver/85 font-medium">Кейс «Спектр»</div>
+                <div class="text-silver/75 mt-2 leading-relaxed">
+                  Выстроила систему, которая привела <span class="text-white/90 font-semibold">120+ учеников</span>
+                  в вокальную студию за <span class="text-white/90 font-semibold">6 месяцев</span>.
+                </div>
+              </div>
+
+              <div class="achievement-item glass-soft rounded-2xl p-5 border border-white/10">
+                <div class="text-silver/85 font-medium">Музей им. Чернышевского</div>
+                <div class="text-silver/75 mt-2 leading-relaxed">
+                  Участие в проекте благоустройства и визуальной интеграции.
+                </div>
+              </div>
+
+              <div class="achievement-item glass-soft rounded-2xl p-5 border border-white/10">
+                <div class="text-silver/85 font-medium">Парк Покорителей Космоса им. Гагарина</div>
+                <div class="text-silver/75 mt-2 leading-relaxed">
+                  Разработка лимитированного мерча для знакового туристического объекта.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tasks -->
+          <div class="glass rounded-3xl p-7 md:p-10 border border-white/10">
+            <div class="text-[11px] tracking-[0.28em] uppercase text-silver/70">ЗАДАЧИ</div>
+            <div class="display-font text-[22px] md:text-[28px] font-semibold mt-3">
+              Вам ко мне, если…
+            </div>
+
+            <div class="mt-7 grid sm:grid-cols-2 gap-4">
+              <div class="task-card glass-soft rounded-2xl p-5 border border-white/10">
+                <div class="task-text text-silver/80 leading-relaxed">
+                  Нужны визитки, которые не выбрасывают, а хранят как артефакт.
+                </div>
+              </div>
+
+              <div class="task-card glass-soft rounded-2xl p-5 border border-white/10">
+                <div class="task-text text-silver/80 leading-relaxed">
+                  Нужен логотип, где смыслы и ДНК бренда важнее просто картинки.
+                </div>
+              </div>
+
+              <div class="task-card glass-soft rounded-2xl p-5 border border-white/10">
+                <div class="task-text text-silver/80 leading-relaxed">
+                  Текущий дизайн сайта не продаёт или морально устарел.
+                </div>
+              </div>
+
+              <div class="task-card glass-soft rounded-2xl p-5 border border-white/10">
+                <div class="task-text text-silver/80 leading-relaxed">
+                  Требуется стильная инфографика для соцсетей или маркетплейсов.
+                </div>
+              </div>
+
+              <div class="task-card glass-soft rounded-2xl p-5 border border-white/10">
+                <div class="task-text text-silver/80 leading-relaxed">
+                  Нужна полная визуальная концепция бренда с нуля.
+                </div>
+              </div>
+
+              <div class="task-card glass-soft rounded-2xl p-5 border border-white/10">
+                <div class="task-text text-silver/80 leading-relaxed">
+                  Хотите внедрить AI-креативы и маркетинг-стратегию для захвата рынка.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         SERVICES (prices grid)
+         (Glass cards + neon white glow on hover)
+         NOTE: services names remain in English (as requested)
+    ========================== -->
+    <section id="services" class="py-20 md:py-28 border-t border-white/10">
+      <div class="mx-auto max-w-7xl px-5 md:px-8">
+        <div class="flex items-end justify-between gap-6">
+          <div>
+            <div class="text-[11px] tracking-[0.28em] uppercase text-silver/70">УСЛУГИ</div>
+            <h2 class="display-font text-[34px] md:text-[44px] font-bold mt-2">Система</h2>
           </div>
           <div class="hidden md:block text-silver/70 text-sm max-w-md">
             Чёткая структура. Чистая эстетика. Результаты, которые можно измерить.
@@ -283,7 +420,7 @@
         </div>
 
         <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
-          <div class="service-card glass neon-hover transition rounded-3xl p-6 md:p-7">
+          <div class="service-card glass neon-hover rounded-3xl p-6 md:p-7">
             <div class="text-[11px] tracking-[0.26em] uppercase text-silver/70">01</div>
             <div class="mt-3 display-font text-xl font-semibold">Strategic Shot</div>
             <div class="mt-2 text-silver/80 text-sm leading-relaxed">
@@ -292,7 +429,7 @@
             <div class="mt-6 text-white text-[14px] tracking-wide">15k</div>
           </div>
 
-          <div class="service-card glass neon-hover transition rounded-3xl p-6 md:p-7">
+          <div class="service-card glass neon-hover rounded-3xl p-6 md:p-7">
             <div class="text-[11px] tracking-[0.26em] uppercase text-silver/70">02</div>
             <div class="mt-3 display-font text-xl font-semibold">AI Visual Future</div>
             <div class="mt-2 text-silver/80 text-sm leading-relaxed">
@@ -301,7 +438,7 @@
             <div class="mt-6 text-white text-[14px] tracking-wide">from 40k</div>
           </div>
 
-          <div class="service-card glass neon-hover transition rounded-3xl p-6 md:p-7">
+          <div class="service-card glass neon-hover rounded-3xl p-6 md:p-7">
             <div class="text-[11px] tracking-[0.26em] uppercase text-silver/70">03</div>
             <div class="mt-3 display-font text-xl font-semibold">Identity System</div>
             <div class="mt-2 text-silver/80 text-sm leading-relaxed">
@@ -310,7 +447,7 @@
             <div class="mt-6 text-white text-[14px] tracking-wide">from 80k</div>
           </div>
 
-          <div class="service-card glass neon-hover transition rounded-3xl p-6 md:p-7">
+          <div class="service-card glass neon-hover rounded-3xl p-6 md:p-7">
             <div class="text-[11px] tracking-[0.26em] uppercase text-silver/70">04</div>
             <div class="mt-3 display-font text-xl font-semibold">Growth Logic</div>
             <div class="mt-2 text-silver/80 text-sm leading-relaxed">
@@ -321,7 +458,7 @@
 
           <!-- The Mastermind (highlight with gradient frame) -->
           <div class="service-card gradient-frame rounded-3xl p-[1px]">
-            <div class="glass neon-hover transition rounded-3xl p-6 md:p-7">
+            <div class="glass neon-hover rounded-3xl p-6 md:p-7">
               <div class="flex items-center justify-between">
                 <div class="text-[11px] tracking-[0.26em] uppercase text-silver/70">05</div>
                 <div class="text-[10px] tracking-[0.28em] uppercase text-white/90 px-3 py-1 rounded-full border border-white/20 bg-white/10">
@@ -336,7 +473,7 @@
             </div>
           </div>
 
-          <div class="service-card glass neon-hover transition rounded-3xl p-6 md:p-7">
+          <div class="service-card glass neon-hover rounded-3xl p-6 md:p-7">
             <div class="text-[11px] tracking-[0.26em] uppercase text-silver/70">06</div>
             <div class="mt-3 display-font text-xl font-semibold">Continuous Evolution</div>
             <div class="mt-2 text-silver/80 text-sm leading-relaxed">
@@ -349,22 +486,27 @@
     </section>
 
     <!-- =========================
-         PORTFOLIO (THE PROOF)
+         PORTFOLIO (updated)
+         - Title: Визуальный архив
+         - Remove "Case: SPECTR"
+         - Add text under block
+         - Add button "Запросить полное портфолио" -> TG
     ========================== -->
     <section id="portfolio" class="py-20 md:py-28 border-t border-white/10">
       <div class="mx-auto max-w-7xl px-5 md:px-8">
         <div class="flex items-end justify-between gap-6">
           <div>
-            <div class="text-[11px] tracking-[0.28em] uppercase text-silver/70">THE PROOF</div>
-            <h2 class="display-font text-[34px] md:text-[44px] font-bold mt-2">Portfolio</h2>
-          </div>
-          <div class="text-silver/70 text-sm">
-            Case: <span class="text-white/90 tracking-wide">SPECTR</span>
+            <div class="text-[11px] tracking-[0.28em] uppercase text-silver/70">ПОРТФОЛИО</div>
+            <h2 class="display-font text-[34px] md:text-[44px] font-bold mt-2">Визуальный архив</h2>
           </div>
         </div>
 
+        <div class="mt-3 text-silver/75 max-w-2xl">
+          Каждый проект — это поиск идеального баланса между функцией и формой.
+        </div>
+
         <div class="mt-10 grid lg:grid-cols-2 gap-6 md:gap-8 items-stretch">
-          <!-- Left: video -->
+          <!-- Left: video (keep sources) -->
           <div class="glass rounded-3xl p-3 md:p-4 border border-white/10">
             <div class="rounded-2xl overflow-hidden">
               <video
@@ -381,20 +523,34 @@
             </div>
           </div>
 
-          <!-- Right: 4 images -->
+          <!-- Right: 4 images (keep sources) -->
           <div class="glass rounded-3xl p-3 md:p-4 border border-white/10">
             <div class="grid grid-cols-2 gap-3 md:gap-4">
-              <img class="w-full h-[170px] md:h-[245px] object-cover rounded-2xl border border-white/10" src="assets/spectr-1.png" alt="SPECTR work 1" loading="lazy">
-              <img class="w-full h-[170px] md:h-[245px] object-cover rounded-2xl border border-white/10" src="assets/spectr-2.png" alt="SPECTR work 2" loading="lazy">
-              <img class="w-full h-[170px] md:h-[245px] object-cover rounded-2xl border border-white/10" src="assets/spectr-3.png" alt="SPECTR work 3" loading="lazy">
-              <img class="w-full h-[170px] md:h-[245px] object-cover rounded-2xl border border-white/10" src="assets/spectr-4.png" alt="SPECTR work 4" loading="lazy">
+              <img class="w-full h-[170px] md:h-[245px] object-cover rounded-2xl border border-white/10" src="assets/spectr-1.png" alt="Work 1" loading="lazy">
+              <img class="w-full h-[170px] md:h-[245px] object-cover rounded-2xl border border-white/10" src="assets/spectr-2.png" alt="Work 2" loading="lazy">
+              <img class="w-full h-[170px] md:h-[245px] object-cover rounded-2xl border border-white/10" src="assets/spectr-3.png" alt="Work 3" loading="lazy">
+              <img class="w-full h-[170px] md:h-[245px] object-cover rounded-2xl border border-white/10" src="assets/spectr-4.png" alt="Work 4" loading="lazy">
             </div>
 
             <div class="mt-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 px-1">
-              <div class="text-[11px] tracking-[0.28em] uppercase text-silver/70">Outcome</div>
+              <div class="text-[11px] tracking-[0.28em] uppercase text-silver/70">Результат</div>
               <div class="text-white/90 tracking-wide">
-                Результат: <span class="text-white font-semibold">0 to 120+ students</span> in 6 months
+                0 → <span class="text-white font-semibold">120+ учеников</span> за 6 месяцев
               </div>
+            </div>
+
+            <div class="mt-6 px-1">
+              <a
+                href="https://t.me/allokislova"
+                target="_blank"
+                rel="noopener"
+                class="cursor-hover inline-flex items-center justify-center w-full rounded-2xl px-6 py-4
+                       border border-white/15 bg-white text-obsidian
+                       tracking-[0.16em] uppercase text-[12px] md:text-[13px]
+                       hover:shadow-glowStrong transition"
+              >
+                Запросить полное портфолио
+              </a>
             </div>
           </div>
         </div>
@@ -402,12 +558,12 @@
     </section>
 
     <!-- =========================
-         PHILOSOPHY
+         PHILOSOPHY (ru label)
     ========================== -->
     <section class="py-20 md:py-28">
       <div class="mx-auto max-w-7xl px-5 md:px-8">
         <div class="rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl p-10 md:p-14">
-          <div class="text-[11px] tracking-[0.28em] uppercase text-silver/70">PHILOSOPHY</div>
+          <div class="text-[11px] tracking-[0.28em] uppercase text-silver/70">ФИЛОСОФИЯ</div>
           <blockquote class="quote-font mt-5 text-[26px] md:text-[40px] leading-snug italic text-white/95">
             «Единственная безвыходная ситуация — это смерть. Всё остальное — выбор.»
           </blockquote>
@@ -416,35 +572,49 @@
     </section>
 
     <!-- =========================
-         FOOTER / CONTACT
-         (CTA opens https://t.me/allokislova)
+         FOOTER / CONTACT (localized + contacts list + magnetic button)
     ========================== -->
     <footer id="contact" class="pb-20 md:pb-28 border-t border-white/10">
       <div class="mx-auto max-w-7xl px-5 md:px-8 pt-16 md:pt-20">
         <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-10">
           <div>
-            <div class="text-[11px] tracking-[0.28em] uppercase text-silver/70">CONTACT</div>
+            <div class="text-[11px] tracking-[0.28em] uppercase text-silver/70">КОНТАКТ</div>
             <div class="display-font text-[30px] md:text-[40px] font-bold mt-2">
-              If you’re ready — initiate.
+              Готовы к трансформации? — Действуйте.
             </div>
             <div class="text-silver/75 mt-3 max-w-xl">
               Внутри — быстрый созвон, диагностика и выбор траектории. Без лишнего шума.
             </div>
+
+            <!-- Contacts list -->
+            <div class="mt-6 grid sm:grid-cols-2 gap-3 text-silver/80 text-sm">
+              <a class="cursor-hover hover:text-white transition" href="https://t.me/allokislova" target="_blank" rel="noopener">
+                Telegram: <span class="text-white/90">@allokislova</span>
+              </a>
+              <a class="cursor-hover hover:text-white transition" href="https://instagram.com/allokislova" target="_blank" rel="noopener">
+                Instagram: <span class="text-white/90">@allokislova</span>
+              </a>
+              <a class="cursor-hover hover:text-white transition" href="tel:+79536377270">
+                Телефон: <span class="text-white/90">+7 953 637-72-70</span>
+              </a>
+            </div>
           </div>
 
+          <!-- CTA (filled + clear text) -->
           <button
             id="ctaBtn"
-            class="cursor-hover w-full md:w-auto rounded-3xl px-8 md:px-10 py-5 md:py-6
-                   border border-white/15 bg-white text-obsidian
-                   tracking-[0.18em] uppercase text-[12px] md:text-[13px]
+            class="cursor-hover magnetic w-full md:w-auto rounded-3xl px-8 md:px-10 py-5 md:py-6
+                   border border-white/15 bg-white text-obsidian font-semibold
+                   tracking-[0.12em] uppercase text-[12px] md:text-[13px]
                    hover:shadow-glowStrong transition"
           >
-            ИНИЦИИРОВАТЬ КОНТАКТ
+            Инициировать контакт
           </button>
         </div>
 
+        <!-- Copyright (fixed to 2026) -->
         <div class="mt-10 text-silver/60 text-xs tracking-wide">
-          © <span id="year"></span> Polina Kislova. Black / White / Silver.
+          © 2026 Polina Kislova. Архитектор информации и эстетики.
         </div>
       </div>
     </footer>
@@ -456,11 +626,21 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 
+  <!-- =========================
+       Smooth scroll (Lenis)
+       (disabled on mobile / coarse pointers for speed)
+  ========================== -->
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/bundled/lenis.min.js"></script>
+
   <script>
     /* =========================
-       HELPERS
+       FLAGS / PERF
     ========================== */
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isCoarse = window.matchMedia("(pointer: coarse)").matches;
+    const isMobile = window.matchMedia("(max-width: 767px)").matches;
+
+    const enableHeavy = !prefersReducedMotion && !isCoarse && !isMobile; // desktop only
 
     /* =========================
        MOBILE MENU
@@ -469,84 +649,115 @@
     const mobileMenu = document.getElementById("mobileMenu");
 
     if (menuBtn && mobileMenu) {
-      menuBtn.addEventListener("click", () => {
-        mobileMenu.classList.toggle("hidden");
-      });
-
-      // close on click
-      mobileMenu.querySelectorAll("a").forEach(a => {
-        a.addEventListener("click", () => mobileMenu.classList.add("hidden"));
-      });
+      menuBtn.addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
+      mobileMenu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => mobileMenu.classList.add("hidden")));
     }
 
     /* =========================
-       CUSTOM CURSOR (smooth)
+       CUSTOM CURSOR (desktop only)
     ========================== */
     const cursor = document.getElementById("cursor");
-    let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
-    let currentX = mouseX, currentY = mouseY;
 
-    function lerp(a, b, n){ return (1 - n) * a + n * b; }
+    function setupCursor() {
+      if (!enableHeavy) return;
 
-    window.addEventListener("mousemove", (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-    });
+      let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
+      let currentX = mouseX, currentY = mouseY;
 
-    function animateCursor(){
-      currentX = lerp(currentX, mouseX, 0.14);
-      currentY = lerp(currentY, mouseY, 0.14);
-      if (cursor) cursor.style.transform = `translate(${currentX}px, ${currentY}px) translate(-50%, -50%)`;
+      const lerp = (a, b, n) => (1 - n) * a + n * b;
+
+      window.addEventListener("mousemove", (e) => { mouseX = e.clientX; mouseY = e.clientY; });
+
+      const animateCursor = () => {
+        currentX = lerp(currentX, mouseX, 0.14);
+        currentY = lerp(currentY, mouseY, 0.14);
+        cursor.style.transform = `translate(${currentX}px, ${currentY}px) translate(-50%, -50%)`;
+        requestAnimationFrame(animateCursor);
+      };
       requestAnimationFrame(animateCursor);
-    }
-    if (cursor) requestAnimationFrame(animateCursor);
 
-    // Cursor hover states (links, buttons, interactive)
-    const hoverTargets = ["a", "button", ".cursor-hover"];
-    function setCursorHover(on){
-      if (!cursor) return;
-      cursor.classList.toggle("is-hover", on);
-    }
-    function bindHover(){
+      const hoverTargets = ["a", "button", ".cursor-hover"];
+      const setCursorHover = (on) => cursor.classList.toggle("is-hover", on);
+
       document.querySelectorAll(hoverTargets.join(",")).forEach(el => {
         el.addEventListener("mouseenter", () => setCursorHover(true));
         el.addEventListener("mouseleave", () => setCursorHover(false));
       });
     }
-    bindHover();
 
     /* =========================
-       CTA: https://t.me/allokislova
+       SMOOTH SCROLL (Lenis + ScrollTrigger sync)
     ========================== */
-    document.getElementById("ctaBtn")?.addEventListener("click", () => {
-      window.open("https://t.me/allokislova", "_blank");
-    });
+    let lenis = null;
+    function setupSmoothScroll() {
+      if (!enableHeavy || typeof Lenis === "undefined") return;
+
+      lenis = new Lenis({
+        duration: 1.15,
+        smoothWheel: true,
+        smoothTouch: false,
+        wheelMultiplier: 0.9
+      });
+
+      lenis.on("scroll", () => { ScrollTrigger.update(); });
+
+      gsap.ticker.add((time) => {
+        lenis.raf(time * 1000);
+      });
+      gsap.ticker.lagSmoothing(0);
+    }
 
     /* =========================
-       YEAR
+       CTA: open TG
     ========================== */
-    document.getElementById("year").textContent = new Date().getFullYear();
+    const TG_LINK = "https://t.me/allokislova";
+    document.getElementById("ctaBtn")?.addEventListener("click", () => window.open(TG_LINK, "_blank"));
+
+    /* =========================
+       MAGNETIC BUTTON (desktop only)
+    ========================== */
+    function setupMagneticButton() {
+      if (!enableHeavy) return;
+
+      const btn = document.getElementById("ctaBtn");
+      if (!btn) return;
+
+      const strength = 18; // px
+      const xTo = gsap.quickTo(btn, "x", { duration: 0.25, ease: "power3.out" });
+      const yTo = gsap.quickTo(btn, "y", { duration: 0.25, ease: "power3.out" });
+
+      const onMove = (e) => {
+        const r = btn.getBoundingClientRect();
+        const mx = e.clientX - (r.left + r.width / 2);
+        const my = e.clientY - (r.top + r.height / 2);
+        xTo((mx / r.width) * strength);
+        yTo((my / r.height) * strength);
+      };
+
+      const onLeave = () => { xTo(0); yTo(0); };
+
+      btn.addEventListener("mousemove", onMove);
+      btn.addEventListener("mouseleave", onLeave);
+    }
 
     /* =========================
        GSAP ANIMATIONS
     ========================== */
     gsap.registerPlugin(ScrollTrigger);
 
-    if (!prefersReducedMotion) {
-      // HERO intro
-      gsap.fromTo("#heroTitle",
-        { y: 50, opacity: 0 },
-        { y: 0, opacity: 1, duration: 1.1, ease: "power3.out", delay: 0.2 }
-      );
-      gsap.fromTo("#heroSub",
-        { y: 28, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.9, ease: "power3.out", delay: 0.35 }
-      );
-      gsap.fromTo("#heroMeta",
-        { y: 18, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.9, ease: "power3.out", delay: 0.5 }
-      );
-      gsap.to(".main-photo", { opacity: 1, duration: 1.2, ease: "power2.out", delay: 0.35 });
+    function setupAnimations() {
+      // HERO intro (light, allowed even on mobile unless reduced)
+      if (!prefersReducedMotion) {
+        gsap.fromTo("#heroTitle", { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 1.05, ease: "power3.out", delay: 0.15 });
+        gsap.fromTo("#heroSub",   { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9,  ease: "power3.out", delay: 0.28 });
+        gsap.fromTo("#heroMeta",  { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9,  ease: "power3.out", delay: 0.4  });
+        gsap.to(".main-photo", { opacity: 1, duration: 1.1, ease: "power2.out", delay: 0.35 });
+      } else {
+        document.querySelector(".main-photo")?.classList.remove("opacity-0");
+      }
+
+      // Desktop-only heavy scroll animations
+      if (!enableHeavy) return;
 
       // MANIFESTO: text becomes white while scrolling
       gsap.fromTo("#manifestoText",
@@ -562,22 +773,44 @@
         }
       );
 
-      // SERVICES: reveal cards on scroll
+      // SERVICES: reveal cards
       gsap.fromTo(".service-card",
         { y: 18, opacity: 0 },
         {
-          y: 0, opacity: 1, duration: 0.8, ease: "power3.out",
+          y: 0, opacity: 1, duration: 0.75, ease: "power3.out",
           stagger: 0.08,
-          scrollTrigger: {
-            trigger: "#services",
-            start: "top 75%"
-          }
+          scrollTrigger: { trigger: "#services", start: "top 75%" }
         }
       );
-    } else {
-      // If reduced motion: make sure main photo visible
-      document.querySelector(".main-photo")?.classList.remove("opacity-0");
+
+      // NEW: Achievements “наплыв” снизу вверх
+      gsap.fromTo(".achievement-item",
+        { y: 16, opacity: 0, filter: "blur(2px)" },
+        {
+          y: 0, opacity: 1, filter: "blur(0px)",
+          duration: 0.8, ease: "power3.out",
+          stagger: 0.10,
+          scrollTrigger: { trigger: "#scale", start: "top 70%" }
+        }
+      );
+
+      // Optional: soften portfolio appearance
+      gsap.fromTo("#portfolio",
+        { opacity: 0.96 },
+        {
+          opacity: 1,
+          scrollTrigger: { trigger: "#portfolio", start: "top 75%", end: "bottom 40%", scrub: true }
+        }
+      );
     }
+
+    /* =========================
+       INIT
+    ========================== */
+    setupSmoothScroll();
+    setupCursor();
+    setupMagneticButton();
+    setupAnimations();
   </script>
 </body>
 </html>
